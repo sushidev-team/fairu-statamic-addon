@@ -2,6 +2,7 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,10 +13,12 @@ name: release-please
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: google-github-actions/release-please-action@v3
-        id: release
-        with:
-          release-type: php
-          package-name: 'sushidev/fairu-statamic'
+    uses: sushidev-team/workflow-release-please/.github/workflows/release-please.yml@main
+    with:
+      # Preserve the legacy package-name through manifest configuration.
+      release-type: ""
+      config-file: .release-please-config.json
+      manifest-file: .release-please-manifest.json
+    secrets:
+      RELEASE_BOT_APP_ID: ${{ secrets.RELEASE_BOT_APP_ID }}
+      RELEASE_BOT_PRIVATE_KEY: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
